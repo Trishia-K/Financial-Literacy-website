@@ -1,5 +1,6 @@
 
-const money = value => `UGX ${Math.round(value || 0).toLocaleString('en-UG')}`;
+const money = value =>
+  `UGX ${Math.round(value || 0).toLocaleString('en-UG')}`;
 
 const guideGrid = document.querySelector('#guide-grid');
 const dialog = document.querySelector('#guide-dialog');
@@ -20,9 +21,10 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelector('#year').textContent =
+  new Date().getFullYear();
 
-// Daily financial tip
+// Daily tips
 const today = new Date();
 
 const dayNumber = Math.floor(
@@ -33,12 +35,13 @@ const dayNumber = Math.floor(
   ) / 86400000
 );
 
-const shownTip = (
+let shownTip = (
   (dayNumber % dailyTips.length) + dailyTips.length
 ) % dailyTips.length;
 
 const tipText = document.querySelector('#tip-text');
 const tipDate = document.querySelector('#tip-date');
+const nextTipButton = document.querySelector('#next-tip');
 
 tipDate.textContent = today.toLocaleDateString('en-UG', {
   day: 'numeric',
@@ -46,9 +49,18 @@ tipDate.textContent = today.toLocaleDateString('en-UG', {
   year: 'numeric'
 });
 
-tipText.textContent = dailyTips[shownTip];
+function showTip() {
+  tipText.textContent = dailyTips[shownTip];
+}
 
-// Learning guides
+showTip();
+
+nextTipButton.addEventListener('click', () => {
+  shownTip = (shownTip + 1) % dailyTips.length;
+  showTip();
+});
+
+// Guide cards
 guides.forEach(guide => {
   const card = document.createElement('article');
   card.className = 'guide-card';
@@ -88,6 +100,7 @@ guides.forEach(guide => {
   guideGrid.append(card);
 });
 
+// Element helper
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
 
@@ -102,9 +115,10 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-// Guide reader and quizzes
+// Open a guide and its quiz
 function openGuide(guide) {
-  document.querySelector('#dialog-title').textContent = guide.title;
+  document.querySelector('#dialog-title').textContent =
+    guide.title;
 
   dialogBody.replaceChildren();
 
@@ -134,7 +148,6 @@ function openGuide(guide) {
 
   dialogBody.append(takeaway);
 
-  // Downloadable guide
   const pdfLink = makeElement(
     'a',
     'pdf-link',
@@ -146,7 +159,6 @@ function openGuide(guide) {
 
   dialogBody.append(pdfLink);
 
-  // Quiz
   const quiz = makeElement('section', 'quiz');
 
   quiz.append(
@@ -258,7 +270,7 @@ function openGuide(guide) {
   dialog.scrollTop = 0;
 }
 
-// Closing the guide
+// Close guide
 document.querySelector('#close-dialog').addEventListener(
   'click',
   () => dialog.close()
