@@ -35,7 +35,7 @@ savingGroups.forEach((group, index) => {
 
   const link = document.createElement('a');
   link.className = 'group-action';
-  link.textContent = 'Join the group ↗';
+  link.textContent = 'Join the group';
   link.href = group.formUrl;
   link.setAttribute('aria-label', `Open ${group.name} interest form`);
 

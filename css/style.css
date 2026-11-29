@@ -162,3 +162,23 @@
     background-position: center 70%;
   }
 }
+
+/* Remove decorative button arrows */
+
+.hero-actions .button span[aria-hidden="true"],
+.hero-actions .text-link span[aria-hidden="true"],
+.nav-cta span[aria-hidden="true"],
+.button-full span[aria-hidden="true"],
+.arrow-circle {
+  display: none;
+}
+
+/* Keep buttons neatly aligned */
+
+.hero-actions .button,
+.nav-cta,
+.group-action,
+.button-full {
+  justify-content: center;
+  gap: 0;
+}
