@@ -19,6 +19,7 @@ const savingGroups = [
 
 const groupsList = document.querySelector('#groups-list');
 
+// Display saving groups
 savingGroups.forEach((group, index) => {
   const card = document.createElement('article');
   card.className = 'saving-group-card';
@@ -37,8 +38,18 @@ savingGroups.forEach((group, index) => {
   link.className = 'group-action';
   link.textContent = 'Join the group';
   link.href = group.formUrl;
-  link.setAttribute('aria-label', `Open ${group.name} interest form`);
 
-  card.append(number, title, description, link);
+  link.setAttribute(
+    'aria-label',
+    `Open ${group.name} interest form`
+  );
+
+  card.append(
+    number,
+    title,
+    description,
+    link
+  );
+
   groupsList.append(card);
 });
